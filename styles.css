@@ -1,0 +1,33 @@
+.retro-counter {
+    width: 100px;
+    height: 30px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #333;
+
+    font-family: "Courier New", monospace;
+    font-size: 26px;
+    line-height: 30px;
+
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+img {
+  display: block;
+}
+.nav-link {
+  display: block;
+  line-height: 0;
+}
+.guestbook-link {
+  display: inline-block;
+  line-height:0;
+}
+.pics {
+  display: inline-block;
+}
+.bpics {
+  display: inline-block;
+  width: 20%;
+  height: 20%;
+}

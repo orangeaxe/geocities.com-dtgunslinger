@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Tower I: The Gunslinger</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body bgcolor="000000" topmargin="0" bottommargin="0">
+
+
+<main>
+
+<center>
+<section>
+<font color="33ff00"><i>See the turtle of little size, Read the truth inside its eyes.<br>
+It will steer you far but never ill, Your life's quest is the turtle's will.</i><br>
+</section>
+
+<img src="dtmain.jpg">
+
+<a class="nav-link" href="characters.html"><img src="char.jpg"></a>
+
+<a class="nav-link" href="synopsis.html"><img src="syn.jpg"></a>
+
+<a class="nav-link" href="myview.html"><img src="mv.jpg" ></a>
+
+<a class="nav-link" href="pictures.html"><img src="pic.jpg"></a>
+
+<a class="nav-link" href="otherdtbooks.html"><img src="ob.jpg"></a>
+
+<a class="nav-link" href="https://www.stephenking.com/"><img src="sk.jpg"></a>
+
+<a class="guestbook-link" href="https://rjamesdailey.com/guestbook/"><img src="sg.jpg"></a><a class="guestbook-link" href="https://rjamesdailey.com/guestbook/"><img src="vg.jpg"></a>
+
+<div id="visitor-counter" class="retro-counter">00000</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+
+<a href="#"><img src="turtle.bmp" border="0"></a>
+
+
+</main>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAH2FQJ4A9l7R1vc0jT6iFk05Gl4Jz5SF0",
+  authDomain: "classiccounter-b52a6.firebaseapp.com",
+  databaseURL: "https://classiccounter-b52a6-default-rtdb.firebaseio.com",
+  projectId: "classiccounter-b52a6",
+  storageBucket: "classiccounter-b52a6.firebasestorage.app",
+  messagingSenderId: "985827603894",
+  appId: "1:985827603894:web:fe8fb67468e28228be7d17"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const counterRef = firebase.database().ref("visits/homepage");
+
+counterRef.transaction(function(current) {
+  return (current || 0) + 1;
+}, function(error, committed, snapshot) {
+  if (error) {
+    console.error("Counter error:", error);
+    return;
+  }
+
+  document.getElementById("visitor-counter").textContent =
+    String(snapshot.val()).padStart(5, "0");
+});
+</script>
+
+</body>
+</html>
